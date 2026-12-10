@@ -50,7 +50,7 @@ def versao_codigo() -> dict:
         )
         if resultado.returncode != 0:
             raise RuntimeError(resultado.stderr.strip())
-        return resultado.stdout.strip()
+        return resultado.stdout.rstrip()  # rstrip: o "status --porcelain" começa com espaço
 
     try:
         alteracoes = git("status", "--porcelain", "--untracked-files=no")
