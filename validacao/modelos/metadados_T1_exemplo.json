@@ -1,0 +1,60 @@
+{
+  "teste": "T1 — enlace RF com o quadro do protocolo",
+  "simulacao": null,
+  "inicio": "2026-12-10T22:08:38",
+  "fim": "2026-12-10T22:08:51",
+  "condicoes": {
+    "cenario": "D6",
+    "distancia_m": "6",
+    "repeticao": "1",
+    "local": "Laboratório",
+    "linha_de_visada": "sim",
+    "obstaculos": "nenhum",
+    "antena_tx": "fio 17,3 cm",
+    "antena_rx": "fio 17,3 cm",
+    "orientacao_antenas": "ambas verticais",
+    "altura_tx_m": "0,8",
+    "altura_rx_m": "0,8",
+    "alimentacao_tx": "power bank 5 V pela USB",
+    "vcc_modulo_tx": "5 V (pino 5V do Uno)",
+    "alimentacao_rx": "USB do Raspberry Pi",
+    "modulo_tx": "433 MHz genérico",
+    "modulo_rx": "433 MHz genérico",
+    "interferencias": "Wi-Fi do laboratório",
+    "operador": "(seu nome)",
+    "observacoes": ""
+  },
+  "parametros": {
+    "semente": 2026,
+    "total_quadros": 300,
+    "intervalo_ms": 500,
+    "bat_fixo": 100,
+    "def_fixo": 50,
+    "taxa_bps": 2000,
+    "tempo_de_ar_calculado_ms": 228.0,
+    "porta": "/dev/ttyACM0",
+    "baud": 9600,
+    "margem_fim_s": 5.0
+  },
+  "codigo_m2": "SerialReceiver e ProtocolDecoder do commit 50b1ae6 (validacao/t1_rf/m2_rf_50b1ae6)",
+  "versao_codigo": {
+    "fonte": "git",
+    "commit": "(commit da branch validacao-tcc, automático)",
+    "branch": "validacao-tcc",
+    "arquivos_modificados": []
+  },
+  "sistema": {
+    "computador": "nome-do-computador",
+    "sistema": "(preenchido automaticamente)",
+    "python": "3.13.18"
+  },
+  "motivo_fim": "fim previsto da transmissão",
+  "contagem_bruta": {
+    "linhas": 277,
+    "aceitos": 276,
+    "rejeitados": 0,
+    "descartadas": 1,
+    "sequencias_distintas": 276,
+    "reaberturas_da_porta": 0
+  }
+}

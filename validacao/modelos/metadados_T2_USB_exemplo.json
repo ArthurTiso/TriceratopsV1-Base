@@ -1,0 +1,45 @@
+{
+  "teste": "T2 — configuração USB ponta a ponta",
+  "inicio": "2026-12-10T22:04:57",
+  "fim": "2026-12-10T22:05:41",
+  "condicoes": {
+    "cenario": "S1",
+    "descricao": "ensaio normal com o perfil U1",
+    "modulo1": "emulado USB",
+    "modulo3": "mock",
+    "perfil_m1": "U1",
+    "operador": "(seu nome)",
+    "observacoes": ""
+  },
+  "config_m2": {
+    "device_code": "M2-01",
+    "modulo3_url": "http://127.0.0.1:8000",
+    "modulo3_token": "",
+    "intervalo_envio_s": 1.0,
+    "receptor": "serial",
+    "porta_serial": "COM5",
+    "baud_serial": 115200,
+    "peso_minimo_colapso_kg": 2.0,
+    "fracao_colapso": 0.2,
+    "confirmacao_colapso_s": 1.0
+  },
+  "resultados_csv_linhas_antes": 0,
+  "versao_codigo": {
+    "fonte": "git",
+    "commit": "(commit da branch validacao-tcc, automático)",
+    "branch": "validacao-tcc",
+    "arquivos_modificados": []
+  },
+  "sistema": {
+    "computador": "nome-do-computador",
+    "sistema": "(preenchido automaticamente)",
+    "python": "3.13.18"
+  },
+  "linhas_gravadas": {
+    "linhas": 79,
+    "comandos": 4,
+    "estados": 14,
+    "envios": 35,
+    "http": 57
+  }
+}

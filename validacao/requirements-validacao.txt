@@ -1,0 +1,4 @@
+# Dependências extras da validação (além do requirements.txt do projeto).
+# O T1 e o T2-RF usam só o que o projeto já usa (pyserial e requests).
+coverage>=7.4   # T3 — cobertura dos testes automatizados
+psutil>=5.9     # T4 — CPU e memória dos programas

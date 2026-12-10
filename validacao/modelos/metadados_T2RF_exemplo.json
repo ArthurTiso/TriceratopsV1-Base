@@ -1,0 +1,46 @@
+{
+  "teste": "T2-RF — configuração RF ponta a ponta com o M1 emulado",
+  "inicio": "2026-12-10T21:58:58",
+  "fim": "2026-12-10T22:02:36",
+  "condicoes": {
+    "cenario": "RF_D6_r1",
+    "distancia_m": "6",
+    "repeticao": "1",
+    "firmware_corrigido": "nao",
+    "local": "Laboratório",
+    "linha_de_visada": "sim",
+    "obstaculos": "nenhum",
+    "antena_tx": "fio 17,3 cm",
+    "antena_rx": "fio 17,3 cm",
+    "alimentacao_tx": "power bank 5 V pela USB",
+    "painel_aberto": "sim",
+    "operador": "(seu nome)",
+    "observacoes": ""
+  },
+  "m2": {
+    "pasta": "/home/<usuario>/spino-rf-50b1ae6",
+    "commit": "50b1ae6691ed135b3b986a9b27998dae641f7f50",
+    "porta": "/tmp/claude-0/s/494713193465/scratchpad/ttyRF",
+    "baud": 9600,
+    "equipe": "MOCK001",
+    "url_m3": "http://127.0.0.1:8000/api/v1/sensors/capture"
+  },
+  "versao_codigo": {
+    "fonte": "git",
+    "commit": "(commit da branch validacao-tcc, automático)",
+    "branch": "validacao-tcc",
+    "arquivos_modificados": []
+  },
+  "sistema": {
+    "computador": "nome-do-computador",
+    "sistema": "(preenchido automaticamente)",
+    "python": "3.13.18"
+  },
+  "linhas_gravadas": {
+    "linhas": 310,
+    "quadros": 309,
+    "estados": 11,
+    "envios": 137,
+    "http": 137
+  }
+}

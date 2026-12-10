@@ -1,0 +1,45 @@
+{
+  "teste": "T4 — desempenho e operação contínua",
+  "inicio": "2026-12-10T22:05:49",
+  "fim": "2026-12-10T22:06:38",
+  "condicoes": {
+    "cenario": "NOTEBOOK_60min",
+    "maquina": "notebook",
+    "duracao_planejada_min": "60",
+    "painel_aberto_em": "navegador do notebook",
+    "outros_programas": "",
+    "operador": "(seu nome)",
+    "observacoes": ""
+  },
+  "config_m2": {
+    "device_code": "M2-01",
+    "modulo3_url": "http://127.0.0.1:8000",
+    "modulo3_token": "",
+    "intervalo_envio_s": 1.0,
+    "receptor": "simulador",
+    "porta_serial": "COM5",
+    "baud_serial": 115200,
+    "peso_minimo_colapso_kg": 2.0,
+    "fracao_colapso": 0.2,
+    "confirmacao_colapso_s": 1.0
+  },
+  "resultados_csv_linhas_antes": 1,
+  "versao_codigo": {
+    "fonte": "git",
+    "commit": "(commit da branch validacao-tcc, automático)",
+    "branch": "validacao-tcc",
+    "arquivos_modificados": []
+  },
+  "sistema": {
+    "computador": "nome-do-computador",
+    "sistema": "(preenchido automaticamente)",
+    "python": "3.13.18"
+  },
+  "linhas_gravadas": {
+    "linhas": 108,
+    "comandos": 3,
+    "estados": 9,
+    "envios": 50,
+    "http": 75
+  }
+}
