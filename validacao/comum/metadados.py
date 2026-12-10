@@ -54,13 +54,16 @@ def versao_codigo() -> dict:
 
     try:
         alteracoes = git("status", "--porcelain", "--untracked-files=no")
-        return {
+        info = {
             "fonte": "git",
             "commit": git("rev-parse", "HEAD"),
             "branch": git("rev-parse", "--abbrev-ref", "HEAD"),
             # Arquivos versionados modificados localmente (deveria ficar vazio)
             "arquivos_modificados": [linha[3:] for linha in alteracoes.splitlines()],
         }
+        if ARQUIVO_VERSAO_PACOTE.exists():  # pasta validacao/ veio do .zip
+            info["pacote_validacao"] = ARQUIVO_VERSAO_PACOTE.read_text(encoding="utf-8").strip().splitlines()[:3]
+        return info
     except Exception as erro:  # git não instalado ou pasta sem .git
         if ARQUIVO_VERSAO_PACOTE.exists():
             return {"fonte": ARQUIVO_VERSAO_PACOTE.name,
