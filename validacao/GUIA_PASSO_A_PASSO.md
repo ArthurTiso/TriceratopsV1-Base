@@ -23,7 +23,7 @@ envio ao M3) e o enlace de rádio, não a medição de carga (assunto do TCC do 
 | **T1** — enlace RF (essencial) | Uno + transmissor → ar → receptor + Mega → USB → Pi | ~1 h (9 a 12 execuções de 2,5 min + mudanças de posição) |
 | **T2-RF** — RF ponta a ponta (essencial) | Uno com o M1 emulado → ar → Mega → Pi (M2 do `50b1ae6` + painel + mock) | ~30 min (3 execuções de 3,5 min) |
 | **T2-USB** — versão final ponta a ponta (recomendado) | Arduino com o M1 emulado → USB → notebook (M2 final + painel + mock) | ~45 min (cenários S1 a S5) |
-| **T3** — cobertura dos testes (barato) | notebook | 2 min |
+| **T3** — cobertura dos testes (barato) | notebook | 5 min (3 execuções) |
 | **T4** — desempenho, 1 h contínua (opcional) | notebook e/ou Pi, só software | 1 h por máquina |
 
 ### Por que o T2-RF usa o M2 do commit `50b1ae6`
@@ -648,14 +648,23 @@ tempo entre a confirmação e a resposta do M3, envios por ensaio) e
 python validacao\t3_cobertura\rodar_cobertura.py
 ```
 
-Esperado: a tabela do coverage por arquivo e `OK` no final. Depois:
+Esperado: a tabela do coverage por arquivo e `OK` no final. **Rode esse comando
+três vezes.** Alguns testes do M2 usam threads e um servidor HTTP de verdade, e a
+cobertura de `sender` e `app` pode variar um pouco entre execuções. A análise
+mostra o mínimo e o máximo.
+
+O T3 pode ser feito em qualquer ordem em relação aos outros testes: os testes
+rodam numa cópia limpa do código, num diretório temporário, sem o `data.json`
+que o M2 deixa na pasta do projeto. Depois:
 
 ```powershell
 python validacao\t3_cobertura\analisar_t3.py
 ```
 
 Esperado: uma tabela com as linhas `receiver`, `protocol`, `core`, `sender`, `app`,
-`dashboard` e `TOTAL`. Resultados em `validacao\resumos\T3\RESUMO_T3.md`. O
+`dashboard` e `TOTAL`, calculada sobre a execução mais recente. Resultados em
+`validacao\resumos\T3\RESUMO_T3.md`, incluindo a tabela "Variação da cobertura
+combinada entre execuções". O
 relatório navegável fica em `validacao\dados\T3\<data>_cobertura\html\index.html`
 (abra com dois cliques).
 

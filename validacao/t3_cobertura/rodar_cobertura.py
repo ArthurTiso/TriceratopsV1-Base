@@ -2,11 +2,15 @@
 
     python validacao/t3_cobertura/rodar_cobertura.py
 
-Executa, na raiz do repositório, o mesmo comando dos testes do projeto, mas
-por dentro do coverage:
+Executa o mesmo comando dos testes do projeto, mas por dentro do coverage:
 
     python -m coverage run --branch --source=receiver,protocol,core,sender,app,dashboard \
            -m unittest discover -s tests -v
+
+Os testes rodam numa CÓPIA LIMPA do código (pastas dos pacotes, tests/ e
+.streamlit/) num diretório temporário. Motivo: o teste do painel lê o data.json
+da raiz do projeto; sem a cópia, o resultado mudaria conforme o que o M2 deixou
+gravado ali (por exemplo, depois do T2 ou do T4). Nada do projeto é alterado.
 
 Grava em validacao/dados/T3/<data>_cobertura/:
     saida_testes.txt   saída completa do unittest (um teste por linha)
@@ -20,8 +24,10 @@ Depois rode validacao/t3_cobertura/analisar_t3.py para o resumo por pacote.
 """
 
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -35,6 +41,7 @@ from comum.registro import RegistroCSV  # noqa: E402
 # ---------------------------------------------------------------------------
 PACOTES = ("receiver", "protocol", "core", "sender", "app", "dashboard")
 PASTA_TESTES = "tests"
+COPIAR = PACOTES + (PASTA_TESTES, ".streamlit")   # o que vai para a cópia limpa
 
 # Cabeçalho de cada teste na saída do unittest -v: "test_nome (modulo.Classe.test_nome) ..."
 PADRAO_TESTE = re.compile(r"^(test\w+) \(([\w.]+)\)", re.MULTILINE)
@@ -61,9 +68,18 @@ def versao(modulo):
         return "não instalado"
 
 
+def copia_limpa():
+    """Copia só o código versionado necessário para um diretório temporário."""
+    destino = Path(tempfile.mkdtemp(prefix="spino_t3_"))
+    for nome in COPIAR:
+        if (RAIZ / nome).exists():
+            shutil.copytree(RAIZ / nome, destino / nome, ignore=shutil.ignore_patterns("__pycache__"))
+    return destino
+
+
 def rodar(comando, pasta):
-    """Roda um comando na raiz do repositório e devolve (código, saída)."""
-    resultado = subprocess.run(comando, cwd=RAIZ, capture_output=True, text=True, encoding="utf-8",
+    """Roda um comando na pasta indicada e devolve (código, saída)."""
+    resultado = subprocess.run(comando, cwd=pasta, capture_output=True, text=True, encoding="utf-8",
                                errors="replace")
     return resultado.returncode, resultado.stdout + resultado.stderr
 
@@ -73,13 +89,15 @@ def main():
     dados_cov = pasta / ".coverage"
     cov = [sys.executable, "-m", "coverage"]
 
-    print("Rodando os testes com o coverage (leva alguns segundos)...")
+    copia = copia_limpa()
+    print("Rodando os testes com o coverage numa cópia limpa do código (leva alguns segundos)...")
     codigo, saida = rodar(cov + ["run", "--branch", f"--data-file={dados_cov}",
                                  f"--source={','.join(PACOTES)}",
-                                 "-m", "unittest", "discover", "-s", PASTA_TESTES, "-v"], pasta)
+                                 "-m", "unittest", "discover", "-s", PASTA_TESTES, "-v"], copia)
     (pasta / "saida_testes.txt").write_text(saida, encoding="utf-8")
     if "No module named coverage" in saida:
         print("O coverage não está instalado: pip install -r validacao/requirements-validacao.txt")
+        shutil.rmtree(copia, ignore_errors=True)
         return 1
 
     testes = RegistroCSV(pasta / "testes.csv", ["teste", "modulo_classe", "resultado"])
@@ -87,10 +105,12 @@ def main():
         testes.gravar(teste=nome, modulo_classe=origem, resultado=resultado)
     testes.fechar()
 
-    rodar(cov + ["json", f"--data-file={dados_cov}", "-o", str(pasta / "cobertura.json")], pasta)
-    _, relatorio = rodar(cov + ["report", f"--data-file={dados_cov}"], pasta)
+    # Os relatórios precisam dos arquivos-fonte: são gerados ainda na cópia.
+    rodar(cov + ["json", f"--data-file={dados_cov}", "-o", str(pasta / "cobertura.json")], copia)
+    _, relatorio = rodar(cov + ["report", f"--data-file={dados_cov}"], copia)
     (pasta / "relatorio.txt").write_text(relatorio, encoding="utf-8")
-    rodar(cov + ["html", f"--data-file={dados_cov}", "-d", str(pasta / "html")], pasta)
+    rodar(cov + ["html", f"--data-file={dados_cov}", "-d", str(pasta / "html")], copia)
+    shutil.rmtree(copia, ignore_errors=True)
 
     resumo = re.search(r"Ran (\d+) tests? in ([\d.]+)s\s+(\S.*)", saida)
     metadados.salvar(pasta, {
@@ -98,6 +118,7 @@ def main():
         "data_hora": metadados.agora_texto(),
         "comando": "python -m coverage run --branch --source=" + ",".join(PACOTES)
                    + " -m unittest discover -s tests -v",
+        "executado_em": "cópia limpa temporária de " + ", ".join(COPIAR) + " (sem data.json)",
         "codigo_saida_unittest": codigo,
         "testes_executados": int(resumo.group(1)) if resumo else None,
         "duracao_s": float(resumo.group(2)) if resumo else None,
