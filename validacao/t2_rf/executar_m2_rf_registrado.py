@@ -97,10 +97,13 @@ def argumentos():
 
 
 def commit_da_pasta(pasta):
+    """Commit da pasta do M2 (git) ou, sem git, o do arquivo VERSAO_50b1ae6.txt do pacote."""
     try:
         return subprocess.run(["git", "-C", str(pasta), "rev-parse", "HEAD"], capture_output=True,
                               text=True, timeout=10, check=True).stdout.strip()
     except Exception:
+        if (Path(pasta) / "VERSAO_50b1ae6.txt").exists():
+            return "50b1ae6 (pasta do pacote, sem git; ver VERSAO_50b1ae6.txt)"
         return None
 
 
